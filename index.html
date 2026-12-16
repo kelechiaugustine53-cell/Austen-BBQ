@@ -255,7 +255,7 @@
     <nav class="nav-links">
       <a href="#" class="active">Home</a>
       <a href="#menu">Menu</a>
-      <a href="#catering">Catering</a>
+      <a href="#book">Catering</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -326,33 +326,75 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <img src="./caterine.jpeg" height="300" width="200" alt="Event catering">
         <h3>Catering for Your Event</h3>
         <p>Full-service buffet setups for weddings, parties, and corporate lunches.</p>
-        <a href="#catering" class="btn btn-primary">Get a Quote</a>
+        <a href="#book" class="btn btn-primary">Get a Quote</a>
       </article>
 
     </div>
   </main>
 
-  <section class="quote-section" id="catering">
-    <h2>Request a Quote</h2>
-    <p>Tell us what you need, and send your request to us on WhatsApp.</p>
-    <form class="quote-form">
-      <label for="name">Your Name</label>
-      <input id="name" name="name" type="text" placeholder="Enter your name" required>
+  <section class="quote-section" id="order">
+    <h2>Place an Order</h2>
+    <p>Choose your BBQ and send your order details to us on WhatsApp.</p>
+    <form class="quote-form order-form">
+      <label for="order-name">Your Name</label>
+      <input id="order-name" name="name" type="text" placeholder="Enter your name" required>
 
-      <label for="phone">Phone / WhatsApp</label>
-      <input id="phone" name="phone" type="tel" placeholder="+234..." required>
+      <label for="order-phone">Phone / WhatsApp</label>
+      <input id="order-phone" name="phone" type="tel" placeholder="+234..." required>
 
-      <label for="service">Order or Event Type</label>
-      <select id="service" name="service">
-        <option>Daily BBQ / Fish Order</option>
-        <option>Outdoor Event Catering</option>
-        <option>Custom Quote</option>
+      <label for="order-item">What would you like to order?</label>
+      <select id="order-item" name="item" required>
+        <option value="Brisket">Brisket</option>
+        <option value="Ribs">Ribs</option>
+        <option value="BBQ Fish">BBQ Fish</option>
+        <option value="Chicken BBQ">Chicken BBQ</option>
+        <option value="Oak-smoked Catfish">Oak-smoked Catfish</option>
+        <option value="Oak-smoked Croaker">Oak-smoked Croaker</option>
+        <option value="Oak-smoked Tilapia">Oak-smoked Tilapia</option>
       </select>
 
-      <label for="notes">Details (Meats, Fish, Date, Location)</label>
-      <textarea id="notes" name="notes" rows="4" placeholder="Tell us what you're craving or planning..."></textarea>
+      <label for="order-quantity">Quantity</label>
+      <input id="order-quantity" name="quantity" type="number" min="1" value="1" required>
 
-      <button type="submit">Request Quote</button>
+      <label for="order-notes">Delivery location or extra details</label>
+      <textarea id="order-notes" name="notes" rows="3" placeholder="Enter your delivery location or special requests"></textarea>
+
+      <button type="submit">Send Order on WhatsApp</button>
+    </form>
+  </section>
+
+  <section class="quote-section" id="book">
+    <h2>Book Event Catering</h2>
+    <p>Share your event details and send a booking request to us on WhatsApp.</p>
+    <form class="quote-form event-form">
+      <label for="event-name">Your Name</label>
+      <input id="event-name" name="name" type="text" placeholder="Enter your name" required>
+
+      <label for="event-phone">Phone / WhatsApp</label>
+      <input id="event-phone" name="phone" type="tel" placeholder="+234..." required>
+
+      <label for="event-type">Type of Event</label>
+      <select id="event-type" name="eventType" required>
+        <option value="Outdoor Event Catering">Outdoor Event Catering</option>
+        <option value="Wedding">Wedding</option>
+        <option value="Birthday or private party">Birthday or private party</option>
+        <option value="Corporate event">Corporate event</option>
+        <option value="Other event">Other event</option>
+      </select>
+
+      <label for="event-date">Event Date</label>
+      <input id="event-date" name="date" type="date" required>
+
+      <label for="event-location">Event Location</label>
+      <input id="event-location" name="location" type="text" placeholder="Enter the event location" required>
+
+      <label for="event-guests">Estimated Number of Guests</label>
+      <input id="event-guests" name="guests" type="number" min="1" placeholder="e.g. 50" required>
+
+      <label for="event-notes">Food preferences or other details</label>
+      <textarea id="event-notes" name="notes" rows="3" placeholder="Tell us about the menu or any special requests"></textarea>
+
+      <button type="submit">Send Booking Request on WhatsApp</button>
     </form>
   </section>
 
@@ -414,23 +456,41 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
   </footer>
 
   <script>
-    document.querySelector(".quote-form").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const service = document.getElementById("service").value;
-      const notes = document.getElementById("notes").value.trim();
-
-      const message = [
-        "Hello Austen Smoke & Fire BBQ Co.!",
-        `*Name:* ${name}`,
-        `*Phone:* ${phone}`,
-        `*Service:* ${service}`,
-        `*Details:* ${notes}`
-      ].join("\n");
-
+    function openWhatsApp(message) {
       const whatsAppUrl = `https://wa.me/2348140715877?text=${encodeURIComponent(message)}`;
       window.open(whatsAppUrl, "_blank", "noopener,noreferrer");
+    }
+
+    document.querySelector(".order-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const message = [
+        "Hello Austen Smoke & Fire BBQ Co.! I would like to place an order.",
+        `*Name:* ${formData.get("name")}`,
+        `*Phone:* ${formData.get("phone")}`,
+        `*Item:* ${formData.get("item")}`,
+        `*Quantity:* ${formData.get("quantity")}`,
+        `*Delivery location / details:* ${formData.get("notes") || "Not provided"}`
+      ].join("\n");
+
+      openWhatsApp(message);
+    });
+
+    document.querySelector(".event-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const message = [
+        "Hello Austen Smoke & Fire BBQ Co.! I would like to book event catering.",
+        `*Name:* ${formData.get("name")}`,
+        `*Phone:* ${formData.get("phone")}`,
+        `*Event type:* ${formData.get("eventType")}`,
+        `*Event date:* ${formData.get("date")}`,
+        `*Event location:* ${formData.get("location")}`,
+        `*Estimated guests:* ${formData.get("guests")}`,
+        `*Details:* ${formData.get("notes") || "Not provided"}`
+      ].join("\n");
+
+      openWhatsApp(message);
     });
   </script>
 </body>
