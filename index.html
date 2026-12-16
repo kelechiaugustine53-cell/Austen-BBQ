@@ -304,10 +304,10 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <li> Oak smoked croaker</li>
         <li> Oak smoked Tilapia</li>
        
-        <span class="price">$100.00</span>
+        <span class="price">₦50,000.00</span>
         <span class="product-selected-label" hidden>Selected</span>
         <div class="product-cart-actions">
-          <button type="button" class="btn btn-primary add-to-cart" data-product="Brisket" data-price="100"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
+          <button type="button" class="btn btn-primary add-to-cart" data-product="Brisket" data-price="50000"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
           <button type="button" class="btn btn-remove-from-cart" data-product="Brisket" hidden>Remove</button>
         </div>
       </article>
@@ -316,10 +316,10 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <img src="./ribs.png.jpeg" height="100" width="200" alt="BBQ ribs">
         <h3>Ribs</h3>
         <p>Tender St. Louis-style spare ribs glazed in house sweet-heat sauce.</p>
-        <span class="price">$35.00</span>
+        <span class="price">₦12,000.00</span>
         <span class="product-selected-label" hidden>Selected</span>
         <div class="product-cart-actions">
-          <button type="button" class="btn btn-primary add-to-cart" data-product="Ribs" data-price="35"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
+          <button type="button" class="btn btn-primary add-to-cart" data-product="Ribs" data-price="12000"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
           <button type="button" class="btn btn-remove-from-cart" data-product="Ribs" hidden>Remove</button>
         </div>
       </article>
@@ -327,10 +327,10 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <img src="./Ca- Fish.jpg.jpg" height="100" width="200" alt="BBQ fish">
         <h3>BBQ Fish</h3>
         <p>Oak-smoked fish seasoned and grilled until tender and smoky.</p>
-        <span class="price">$16.00</span>
+        <span class="price">₦15,000.00</span>
         <span class="product-selected-label" hidden>Selected</span>
         <div class="product-cart-actions">
-          <button type="button" class="btn btn-primary add-to-cart" data-product="BBQ Fish" data-price="16"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
+          <button type="button" class="btn btn-primary add-to-cart" data-product="BBQ Fish" data-price="15000"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
           <button type="button" class="btn btn-remove-from-cart" data-product="BBQ Fish" hidden>Remove</button>
         </div>
       </article>
@@ -339,10 +339,10 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <img src="./kc.png" alt="Chicken BBQ" width="300" height="200">
         <h3>Chicken BBQ</h3>
         <p>Juicy chicken roasted with smoky barbecue seasoning.</p>
-        <span class="price">$30.00</span>
+        <span class="price">₦25,000.00</span>
         <span class="product-selected-label" hidden>Selected</span>
         <div class="product-cart-actions">
-          <button type="button" class="btn btn-primary add-to-cart" data-product="Chicken BBQ" data-price="30"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
+          <button type="button" class="btn btn-primary add-to-cart" data-product="Chicken BBQ" data-price="25000"><span class="add-to-cart-label">Add to Cart</span><span class="product-cart-count" hidden></span></button>
           <button type="button" class="btn btn-remove-from-cart" data-product="Chicken BBQ" hidden>Remove</button>
         </div>
       </article>
@@ -366,7 +366,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
     <p id="cart-status" class="cart-status" aria-live="polite"></p>
     <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
     <div class="cart-summary">
-      <strong>Subtotal: <span id="cart-subtotal">$0.00</span></strong>
+      <strong>Subtotal: <span id="cart-subtotal">₦0.00</span></strong>
       <button type="button" class="btn btn-primary" id="cart-checkout" disabled>Checkout on WhatsApp</button>
     </div>
   </aside>
@@ -445,56 +445,90 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
   </section>
 
   <!-- 5. FOOTER -->
-  <footer class="footer" id="contact">
+  <footer class="footer site-footer" id="contact">
     <div class="footer-brand">
       <h3>Austen Smoke & Fire BBQ Co.</h3>
-      <m>Authentic wood-fired,catfish,croaker,tilapia,chicken barbecue crafted daily.</m>
+      <p>Authentic wood-fired catfish, croaker, tilapia, and chicken barbecue crafted daily.</p>
     </div>
     <div class="footer-columns">
-      <div>
-        <h5>Address</h5>
-        <h5>No 53 lion gate <br>Agip, Ada George</h5>
-      </div>
-      <div>
-        <h4>Work Hours</h4>
+      <section class="footer-column" aria-labelledby="footer-address-title">
+        <h4 id="footer-address-title">Address</h4>
+        <address class="footer-address">No 53 Lion Gate<br>Agip, Ada George</address>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-hours-title">
+        <h4 id="footer-hours-title">Opening Hours</h4>
         <div class="hours-table-wrap table-wrapper">
           <table class="hours-table">
             <thead>
               <tr>
-                <th scope="col">Sunday</th>
-                <th scope="col">Monday</th>
-                <th scope="col">Tuesday</th>
-                <th scope="col">Wednesday</th>
-                <th scope="col">Thursday</th>
-                <th scope="col">Friday</th>
-                <th scope="col">Saturday</th>
+                <th scope="col">Day</th>
+                <th scope="col">Hours</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <th scope="row">Sunday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Monday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Tuesday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Wednesday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Thursday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Friday</th>
                 <td>7:00 AM–9:00 PM</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday</th>
                 <td>7:00 AM–9:00 PM</td>
               </tr>
             </tbody>
           </table>
         </div>
-    
-      
-        <h4>Contact</h4>
-        <l>+2348156760270            
-                <p>Whatsapp</p>
-                <l>+234 814 071 5877</l>
-            <br>kelechiaugustine53@gmaiL.com</p>
-      </div>
+      </section>
+      <section class="footer-column" aria-labelledby="footer-contact-title">
+        <h4 id="footer-contact-title">Contact</h4>
+        <ul class="contact-list">
+          <li>
+            <span>Phone</span>
+            <a href="tel:+2348156760270">+234 815 676 0270</a>
+          </li>
+          <li>
+            <span>WhatsApp</span>
+            <a href="https://wa.me/2348140715877" target="_blank" rel="noopener noreferrer">+234 814 071 5877</a>
+          </li>
+          <li>
+            <span>Email</span>
+            <a href="mailto:kelechiaugustine53@gmaiL.com">kelechiaugustine53@gmaiL.com</a>
+          </li>
+        </ul>
+      </section>
     </div>
+    <div class="footer-signoff">Austen Smoke &amp; Fire BBQ Co.</div>
   </footer>
 
   <script>
+    const nairaFormatter = new Intl.NumberFormat("en-NG", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    function formatNaira(amount) {
+      return `₦${nairaFormatter.format(amount)}`;
+    }
+
     function openWhatsApp(message) {
       const whatsAppUrl = `https://wa.me/2348140715877?text=${encodeURIComponent(message)}`;
       window.open(whatsAppUrl, "_blank", "noopener,noreferrer");
@@ -535,7 +569,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         name.textContent = product;
 
         const price = document.createElement("span");
-        price.textContent = `$${item.price.toFixed(2)} each`;
+        price.textContent = `${formatNaira(item.price)} each`;
 
         details.append(name, price);
 
@@ -574,7 +608,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
       });
 
       cartCountElement.textContent = String(itemCount);
-      cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+      cartSubtotalElement.textContent = formatNaira(subtotal);
       cartEmptyMessage.hidden = cart.size > 0;
       cartCheckoutButton.disabled = cart.size === 0;
 
@@ -667,7 +701,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
       const orderLines = Array.from(cart, function (entry) {
         const product = entry[0];
         const item = entry[1];
-        return `*${product}* x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`;
+        return `*${product}* x ${item.quantity} - ${formatNaira(item.price * item.quantity)}`;
       });
       const subtotal = Array.from(cart.values()).reduce(function (total, item) {
         return total + item.price * item.quantity;
@@ -675,7 +709,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
       const message = [
         "Hello Austen Smoke & Fire BBQ Co.! I would like to place this order:",
         ...orderLines,
-        `*Subtotal:* $${subtotal.toFixed(2)}`,
+        `*Subtotal:* ${formatNaira(subtotal)}`,
         "Please confirm delivery and payment details."
       ].join("\n");
 

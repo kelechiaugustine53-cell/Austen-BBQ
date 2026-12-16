@@ -386,7 +386,7 @@ textarea:focus-visible {
 }
 
 .site-footer {
-  padding: 48px max(24px, calc((100% - 1120px) / 2)) 24px;
+  padding: 48px max(24px, calc((100% - 1120px) / 2)) 104px;
 }
 
 .footer-brand {
@@ -394,29 +394,101 @@ textarea:focus-visible {
 }
 
 .footer-brand h3,
-.footer-columns h4,
-.footer-columns h5 {
+.footer-columns h4 {
   margin-bottom: 8px;
+}
+
+.footer-brand p {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-cream);
 }
 
 .footer-columns {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
 }
 
-.footer-columns > div {
+.footer-columns > * {
   min-width: 0;
 }
 
+.footer-columns h4 {
+  margin-bottom: 12px;
+}
+
+.footer-address {
+  color: var(--color-cream);
+  font-style: normal;
+  line-height: 1.7;
+}
+
 .hours-table-wrap {
-  margin-bottom: 20px;
+  margin-bottom: 0;
+}
+
+.hours-table {
+  width: 100%;
+  min-width: 0;
 }
 
 .hours-table th,
 .hours-table td {
-  padding: 10px 12px;
+  padding: 8px 10px;
   font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.hours-table tbody th {
+  background-color: var(--color-wood);
+  color: var(--color-cream);
+}
+
+.contact-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contact-list li {
+  display: grid;
+  gap: 3px;
+}
+
+.contact-list li > span {
+  color: #b7aa98;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contact-list a {
+  color: var(--color-cream);
+  overflow-wrap: anywhere;
+}
+
+.contact-list a:hover {
+  color: var(--color-orange);
+}
+
+.footer-signoff {
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--color-cream);
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .copyright {
@@ -511,7 +583,7 @@ textarea:focus-visible {
   }
 
   .site-footer {
-    padding: 40px 20px 20px;
+    padding: 40px 20px 104px;
   }
 }
 
