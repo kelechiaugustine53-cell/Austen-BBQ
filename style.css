@@ -1,0 +1,305 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.navbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px max(24px, calc((100% - 1120px) / 2));
+  border-bottom: 1px solid rgba(249, 115, 22, 0.25);
+}
+
+.logo {
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.nav-links,
+.nav-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.nav-links a,
+.footer a {
+  text-decoration: none;
+}
+
+.nav-links a {
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: clamp(32px, 6vw, 72px);
+  width: min(1120px, calc(100% - 48px));
+  min-height: 500px;
+  margin: 0 auto;
+  padding: 64px 0;
+}
+
+.hero-content {
+  max-width: 620px;
+}
+
+.hero-content h1 {
+  margin-bottom: 24px;
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 1.08;
+}
+
+.hero-image {
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: min(100%, 460px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.menu-section {
+  padding: 64px max(24px, calc((100% - 1120px) / 2));
+}
+
+.menu-section > h2,
+.quote-section > h2 {
+  margin-bottom: 12px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.menu-grid {
+  align-items: stretch;
+}
+
+.menu-card {
+  min-width: 0;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 115, 22, 0.55);
+}
+
+.menu-card p {
+  line-height: 1.55;
+}
+
+.quote-section {
+  padding: 64px 24px;
+}
+
+.quote-section > h2,
+.quote-section > p {
+  width: min(600px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.quote-section > p {
+  margin-bottom: 20px;
+}
+
+.quote-form {
+  margin: 0 auto;
+}
+
+.quote-form textarea {
+  resize: vertical;
+}
+
+.quote-form button {
+  min-height: 46px;
+  transition: background-color 0.2s ease;
+}
+
+.reviews-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 32px max(24px, calc((100% - 1120px) / 2));
+}
+
+.review-badge {
+  padding: 18px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.site-footer {
+  padding: 48px max(24px, calc((100% - 1120px) / 2)) 24px;
+}
+
+.footer-brand {
+  margin-bottom: 28px;
+}
+
+.footer-brand h3,
+.footer-columns h4,
+.footer-columns h5 {
+  margin-bottom: 8px;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.footer-columns > div {
+  min-width: 0;
+}
+
+.hours-table-wrap {
+  margin-bottom: 20px;
+}
+
+.hours-table th,
+.hours-table td {
+  padding: 10px 12px;
+  font-size: 0.875rem;
+}
+
+.copyright {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #b7aa98;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 16px 24px;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    gap: 14px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .nav-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    width: min(100% - 40px, 520px);
+    padding: 48px 0;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.3rem, 11vw, 3.5rem);
+  }
+
+  .menu-section {
+    padding: 48px 20px;
+  }
+
+  .reviews-strip {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 20px;
+  }
+
+  .quote-section {
+    padding: 48px 20px;
+  }
+
+  .quote-form {
+    padding: 20px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .site-footer {
+    padding: 40px 20px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
