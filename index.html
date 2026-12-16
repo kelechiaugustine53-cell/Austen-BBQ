@@ -260,7 +260,8 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
-      <a href="#order" class="btn btn-primary">Order Now</a> 
+      <a href="#cart" class="btn btn-secondary cart-link">Cart <span id="cart-count" class="cart-count" aria-live="polite">0</span></a>
+      <a href="https://wa.me/2348140715877?text=Hello%20Austen%20Smoke%20%26%20Fire%20BBQ%20Co.%21%20I%20would%20like%20to%20place%20a%20BBQ%20order." class="btn btn-primary" target="_blank" rel="noopener noreferrer">Order Now</a> 
       <a href="#book" class="btn btn-secondary">Book Event</a>
     </div>
   </header>
@@ -287,6 +288,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
   <!-- 3. SIGNATURE MEATS & CATERING -->
   <main class="menu-section" id="menu">
     <h2>Our Signature Meats</h2>
+    <a href="#order" class="btn btn-primary">Use the Order Form</a>
     <div class="grid-container menu-grid">
       
       <article class="card menu-card">
@@ -300,6 +302,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <li> Oak smoked Tilapia</li>
        
         <span class="price">$100.00</span>
+        <button type="button" class="btn btn-primary add-to-cart" data-product="Brisket" data-price="100">Add to Cart</button>
       </article>
 
       <article class="card menu-card">
@@ -307,12 +310,14 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <h3>Ribs</h3>
         <p>Tender St. Louis-style spare ribs glazed in house sweet-heat sauce.</p>
         <span class="price">$35.00</span>
+        <button type="button" class="btn btn-primary add-to-cart" data-product="Ribs" data-price="35">Add to Cart</button>
       </article>
       <article class="card menu-card">
         <img src="./Ca- Fish.jpg.jpg" height="100" width="200" alt="BBQ fish">
         <h3>BBQ Fish</h3>
         <p>Oak-smoked fish seasoned and grilled until tender and smoky.</p>
         <span class="price">$16.00</span>
+        <button type="button" class="btn btn-primary add-to-cart" data-product="BBQ Fish" data-price="16">Add to Cart</button>
       </article>
 
       <article class="card menu-card">
@@ -320,6 +325,7 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
         <h3>Chicken BBQ</h3>
         <p>Juicy chicken roasted with smoky barbecue seasoning.</p>
         <span class="price">$30.00</span>
+        <button type="button" class="btn btn-primary add-to-cart" data-product="Chicken BBQ" data-price="30">Add to Cart</button>
       </article>
 
       <article class="card menu-card">
@@ -331,6 +337,17 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
 
     </div>
   </main>
+
+  <section class="cart-section" id="cart" aria-labelledby="cart-title">
+    <h2 id="cart-title">Your Cart</h2>
+    <p id="cart-empty">Your cart is empty. Add an item from the menu to get started.</p>
+    <p id="cart-status" class="cart-status" aria-live="polite"></p>
+    <ul class="cart-items" id="cart-items" aria-live="polite"></ul>
+    <div class="cart-summary">
+      <strong>Subtotal: <span id="cart-subtotal">$0.00</span></strong>
+      <button type="button" class="btn btn-primary" id="cart-checkout" disabled>Checkout on WhatsApp</button>
+    </div>
+  </section>
 
   <section class="quote-section" id="order">
     <h2>Place an Order</h2>
@@ -460,6 +477,135 @@ font-family:  "Times New Roman", "Times New Roman", Times, serif;
       const whatsAppUrl = `https://wa.me/2348140715877?text=${encodeURIComponent(message)}`;
       window.open(whatsAppUrl, "_blank", "noopener,noreferrer");
     }
+
+    const cart = new Map();
+    const cartItemsElement = document.getElementById("cart-items");
+    const cartCountElement = document.getElementById("cart-count");
+    const cartSubtotalElement = document.getElementById("cart-subtotal");
+    const cartEmptyMessage = document.getElementById("cart-empty");
+    const cartStatus = document.getElementById("cart-status");
+    const cartCheckoutButton = document.getElementById("cart-checkout");
+
+    function renderCart() {
+      cartItemsElement.replaceChildren();
+      let itemCount = 0;
+      let subtotal = 0;
+
+      cart.forEach(function (item, product) {
+        itemCount += item.quantity;
+        subtotal += item.price * item.quantity;
+
+        const row = document.createElement("li");
+        row.className = "cart-item";
+
+        const details = document.createElement("div");
+        details.className = "cart-item-details";
+
+        const name = document.createElement("strong");
+        name.textContent = product;
+
+        const price = document.createElement("span");
+        price.textContent = `$${item.price.toFixed(2)} each`;
+
+        details.append(name, price);
+
+        const controls = document.createElement("div");
+        controls.className = "cart-item-controls";
+
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.textContent = "-";
+        decreaseButton.setAttribute("aria-label", `Remove one ${product}`);
+        decreaseButton.dataset.action = "decrease";
+        decreaseButton.dataset.product = product;
+
+        const quantity = document.createElement("span");
+        quantity.textContent = String(item.quantity);
+        quantity.setAttribute("aria-label", "Quantity");
+
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.textContent = "+";
+        increaseButton.setAttribute("aria-label", `Add one ${product}`);
+        increaseButton.dataset.action = "increase";
+        increaseButton.dataset.product = product;
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "cart-remove";
+        removeButton.textContent = "Remove";
+        removeButton.dataset.action = "remove";
+        removeButton.dataset.product = product;
+
+        controls.append(decreaseButton, quantity, increaseButton, removeButton);
+        row.append(details, controls);
+        cartItemsElement.append(row);
+      });
+
+      cartCountElement.textContent = String(itemCount);
+      cartSubtotalElement.textContent = `$${subtotal.toFixed(2)}`;
+      cartEmptyMessage.hidden = cart.size > 0;
+      cartCheckoutButton.disabled = cart.size === 0;
+    }
+
+    document.querySelectorAll(".add-to-cart").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const product = button.dataset.product;
+        const price = Number(button.dataset.price);
+        const currentItem = cart.get(product);
+
+        cart.set(product, {
+          price: price,
+          quantity: currentItem ? currentItem.quantity + 1 : 1
+        });
+        cartStatus.textContent = `${product} added to your cart.`;
+        renderCart();
+      });
+    });
+
+    cartItemsElement.addEventListener("click", function (event) {
+      const button = event.target.closest("button[data-action]");
+      if (!button) {
+        return;
+      }
+
+      const product = button.dataset.product;
+      const item = cart.get(product);
+      if (!item) {
+        return;
+      }
+
+      if (button.dataset.action === "remove" || (button.dataset.action === "decrease" && item.quantity === 1)) {
+        cart.delete(product);
+      } else if (button.dataset.action === "decrease") {
+        item.quantity -= 1;
+      } else if (button.dataset.action === "increase") {
+        item.quantity += 1;
+      }
+
+      renderCart();
+    });
+
+    cartCheckoutButton.addEventListener("click", function () {
+      const orderLines = Array.from(cart, function (entry) {
+        const product = entry[0];
+        const item = entry[1];
+        return `*${product}* x ${item.quantity} - $${(item.price * item.quantity).toFixed(2)}`;
+      });
+      const subtotal = Array.from(cart.values()).reduce(function (total, item) {
+        return total + item.price * item.quantity;
+      }, 0);
+      const message = [
+        "Hello Austen Smoke & Fire BBQ Co.! I would like to place this order:",
+        ...orderLines,
+        `*Subtotal:* $${subtotal.toFixed(2)}`,
+        "Please confirm delivery and payment details."
+      ].join("\n");
+
+      openWhatsApp(message);
+    });
+
+    renderCart();
 
     document.querySelector(".order-form").addEventListener("submit", function (event) {
       event.preventDefault();
